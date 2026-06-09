@@ -6,7 +6,20 @@ const compression = require('compression');
 const rateLimit = require('express-rate-limit');
 const { createServer } = require('http');
 const { Server } = require('socket.io');
-require('dotenv').config();
+const dotenv = require('dotenv');
+const fs = require('fs');
+const path = require('path');
+
+// Robust dotenv lookup
+if (fs.existsSync('.env')) {
+  dotenv.config();
+} else if (fs.existsSync(path.join(__dirname, '../../.env'))) {
+  dotenv.config({ path: path.join(__dirname, '../../.env') });
+} else if (fs.existsSync(path.join(__dirname, '../../../.env'))) {
+  dotenv.config({ path: path.join(__dirname, '../../../.env') });
+} else {
+  dotenv.config();
+}
 
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');

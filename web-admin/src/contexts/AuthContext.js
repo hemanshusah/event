@@ -65,7 +65,7 @@ export const AuthProvider = ({ children }) => {
           dispatch({
             type: 'AUTH_SUCCESS',
             payload: {
-              user: response.data.user,
+              user: response.data.data.user,
               token: token,
             },
           });
@@ -86,7 +86,7 @@ export const AuthProvider = ({ children }) => {
     
     try {
       const response = await authAPI.login(email, password);
-      const { user, tokens } = response.data;
+      const { user, tokens } = response.data.data;
       
       // Store tokens
       localStorage.setItem('accessToken', tokens.accessToken);

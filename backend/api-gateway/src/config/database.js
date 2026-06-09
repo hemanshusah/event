@@ -31,7 +31,17 @@ const connectDB = async () => {
 // Run database migrations
 const runMigrations = async () => {
   try {
-    const migrationsDir = path.join(__dirname, '../../../database/schemas');
+    // Check if tables already exist
+    const checkTable = await pool.query("SELECT EXISTS (SELECT FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'users');");
+    if (checkTable.rows[0].exists) {
+      console.log('✅ Database schema already initialized. Skipping migrations.');
+      return;
+    }
+
+    let migrationsDir = path.join(__dirname, '../../../database/schemas');
+    if (!fs.existsSync(migrationsDir)) {
+      migrationsDir = path.join(__dirname, '../../../../database/schemas');
+    }
     const migrationFiles = fs.readdirSync(migrationsDir)
       .filter(file => file.endsWith('.sql'))
       .sort();
@@ -52,7 +62,10 @@ const runMigrations = async () => {
 // Run database seeds
 const runSeeds = async () => {
   try {
-    const seedsDir = path.join(__dirname, '../../../database/seeds');
+    let seedsDir = path.join(__dirname, '../../../database/seeds');
+    if (!fs.existsSync(seedsDir)) {
+      seedsDir = path.join(__dirname, '../../../../database/seeds');
+    }
     const seedFiles = fs.readdirSync(seedsDir)
       .filter(file => file.endsWith('.sql'))
       .sort();

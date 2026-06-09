@@ -249,3 +249,15 @@ CREATE TRIGGER update_leaderboards_updated_at BEFORE UPDATE ON leaderboards
 
 CREATE TRIGGER update_gamification_settings_updated_at BEFORE UPDATE ON gamification_settings
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+-- User tokens for authentication refresh mechanism
+CREATE TABLE user_tokens (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    refresh_token TEXT NOT NULL,
+    expires_at TIMESTAMP NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_user_tokens_user_id ON user_tokens(user_id);
+CREATE INDEX idx_user_tokens_refresh_token ON user_tokens(refresh_token);

@@ -4,8 +4,8 @@
   "description": "Web Admin Dashboard for Growth Catalyst Platform",
   "private": true,
   "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
     "react-router-dom": "^6.8.1",
     "react-scripts": "5.0.1",
     "axios": "^1.6.2",

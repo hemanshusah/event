@@ -1,23 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { useAuth } from '../../contexts/AuthContext';
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { register, handleSubmit, formState: { errors } } = useForm();
+  const { login } = useAuth();
 
   const onSubmit = async (data) => {
     setIsLoading(true);
     try {
-      // This would be replaced with actual login logic
-      console.log('Login data:', data);
-      
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      toast.success('Login successful!');
+      const result = await login(data.email, data.password);
+      if (result.success) {
+        toast.success('Login successful!');
+      } else {
+        toast.error(result.error || 'Login failed. Please try again.');
+      }
     } catch (error) {
       toast.error('Login failed. Please try again.');
     } finally {

@@ -3,7 +3,7 @@
 
 -- Insert default admin user
 INSERT INTO users (id, email, password_hash, first_name, last_name, role, is_verified, is_active) VALUES
-('550e8400-e29b-41d4-a716-446655440000', 'admin@growthcatalyst.com', '$2b$10$rQZ8K9vX8K9vX8K9vX8K9e', 'Super', 'Admin', 'admin', true, true);
+('550e8400-e29b-41d4-a716-446655440000', 'admin@growthcatalyst.com', '$2a$10$ptoGg9UMOHvdB2W3q/s.zuIGMTFoRMprazeripyt5myM0sMgNbMd6', 'Super', 'Admin', 'admin', true, true);
 
 -- Insert gamification settings
 INSERT INTO gamification_settings (action_type, points, is_active) VALUES

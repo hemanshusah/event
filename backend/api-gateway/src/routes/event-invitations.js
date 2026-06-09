@@ -130,8 +130,8 @@ router.post('/bulk', authMiddleware, requireAdmin, validateRequest(bulkInvitatio
       [eventId, userIds]
     );
 
-    const existingUserIds = existingInvitations.rows.map(row => row.user_id);
-    const newUserIds = userIds.filter(id => !existingUserIds.includes(id));
+    const usersWithInvitations = existingInvitations.rows.map(row => row.user_id);
+    const newUserIds = userIds.filter(id => !usersWithInvitations.includes(id));
 
     if (newUserIds.length === 0) {
       return res.status(400).json({
@@ -154,7 +154,7 @@ router.post('/bulk', authMiddleware, requireAdmin, validateRequest(bulkInvitatio
       message: `Invitations sent to ${result.rows.length} users`,
       data: {
         invitations: result.rows,
-        skipped: existingUserIds.length
+        skipped: usersWithInvitations.length
       }
     });
   } catch (error) {

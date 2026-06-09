@@ -164,7 +164,7 @@ BACKEND_PID=$!
 
 # Start web admin
 cd ../../web-admin
-npm start &
+PORT=3001 npm start &
 WEB_PID=$!
 
 # Start mobile (iOS)
